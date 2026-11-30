@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import { supabase } from "./services/supabase.ts";
 import { signupRoute } from "./routes/signup/signup.route.ts";
 import { loginRouter } from "./routes/login/login.route.ts";
 import { forgotPasswordRouter } from "./routes/forgotPassword/forgotPassword.route.ts";
