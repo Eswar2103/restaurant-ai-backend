@@ -1,5 +1,12 @@
-async function changePassword(req, res) {
+import { UserClientRequest } from "../../types/request.types.ts";
+import type { Response } from "express";
+
+async function changePassword(req: UserClientRequest, res: Response) {
   const { password, newPassword } = req.body;
+
+  if (!req.supabase) {
+    return res.status(500).json({ success: false, error: "Supabase client not found" });
+  }
 
   const { data, error } = await req.supabase.auth.updateUser({
     password: newPassword,

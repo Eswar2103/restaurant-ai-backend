@@ -1,34 +1,36 @@
-import { supabase } from "../../services/supabase.js";
-import constants from "../../constants/constants.js";
+import type { Request, Response } from "express";
+import { supabase } from "../../services/supabase.ts";
+import constants from "../../constants/constants.ts";
 
-async function login(req, res) {
-  const { email, password } = req.body;
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
+
+async function signup(req: Request, res: Response) {
+  const { email, password, name, role } = req.body;
+  const { data, error } = await supabase.auth.signUp({ email, password });
+
   if (error) {
     return res.status(400).json({ success: false, error: error.message });
   }
+
   if (!data?.user?.id) {
     return res.status(400).json({ success: false, error: "User Not found!" });
   }
-  const id = data.user.id;
-  const { data: userData, error: userError } = await supabase
-    .from("users")
-    .select("*")
-    .eq("id", id)
-    .single();
+
+  const { error: userError } = await supabase.from("users").insert({
+    id: data.user.id,
+    name,
+    role,
+  });
   if (userError) {
     return res.status(400).json({ success: false, error: userError.message });
   }
+
+  const { id, email: e } = data?.user;
 
   if (data?.session) {
     res.cookie("access_token", data?.session?.access_token, {
       ...constants.cookieOptions,
       maxAge: constants.accessTokenExpiryTime,
     });
-
     res.cookie("refresh_token", data?.session?.refresh_token, {
       ...constants.cookieOptions,
       maxAge: constants.refreshTokenExpiryTime,
@@ -36,11 +38,10 @@ async function login(req, res) {
   }
 
   return res.status(201).json({
-    id: data.user.id,
-    email: data.user.email,
-    role: userData.role,
-    name: userData.name,
+    success: true,
+    message: "User signup successfully",
+    data: { id, email: e },
   });
 }
 
-export { login };
+export { signup };

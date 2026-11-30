@@ -1,5 +1,5 @@
 import express from "express";
-import { login } from "./login.controller.js";
+import { login } from "./login.controller.ts";
 
 const loginRouter = express.Router();
 

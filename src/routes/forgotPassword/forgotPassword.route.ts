@@ -1,5 +1,5 @@
 import express from "express";
-import { forgotPassword } from "./forgotPassword.controller.js";
+import { forgotPassword } from "./forgotPassword.controller.ts";
 
 const forgotPasswordRouter = express.Router();
 

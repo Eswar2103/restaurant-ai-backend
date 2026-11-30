@@ -1,5 +1,5 @@
 import express from "express";
-import { changePassword } from "./changePassword.controller.js";
+import { changePassword } from "./changePassword.controller.ts";
 
 const changePasswordRouter = express.Router();
 

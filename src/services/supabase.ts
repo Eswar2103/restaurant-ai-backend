@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import dotenv from "dotenv";
-import { Database } from "../types/database.types";
+import { Database } from "../types/database.types.ts";
 
 dotenv.config();
 
