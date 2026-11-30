@@ -17,7 +17,7 @@ import {
 } from "./middlewares/userClient.middleware.ts";
 
 const app = express();
-const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173")
+const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173,https://ordersage.space")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);

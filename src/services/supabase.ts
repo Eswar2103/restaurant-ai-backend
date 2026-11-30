@@ -20,8 +20,8 @@ async function createUserClient(accessToken: string, refreshToken: string) {
     global: {
       headers: accessToken
         ? {
-            Authorization: `Bearer ${accessToken}`,
-          }
+          Authorization: `Bearer ${accessToken}`,
+        }
         : {},
     },
   });
@@ -43,6 +43,24 @@ async function createUserClient(accessToken: string, refreshToken: string) {
   return { client };
 }
 
+async function createTmpUserClient(accessToken: string) {
+  const client = createClient<Database>(supabaseUrl, supabaseKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+    global: {
+      headers: accessToken
+        ? {
+          Authorization: `Bearer ${accessToken}`,
+        }
+        : {},
+    },
+  });
+
+  return { client };
+}
+
 async function refreshSession(refreshToken: string) {
   const refreshSupabase = createClient<Database>(supabaseUrl, supabaseKey, {
     auth: { autoRefreshToken: false, persistSession: false },
@@ -57,4 +75,4 @@ async function refreshSession(refreshToken: string) {
   return { token: session?.access_token, refreshToken: session?.refresh_token };
 }
 
-export { supabase, createUserClient, refreshSession };
+export { supabase, createUserClient, createTmpUserClient, refreshSession };
