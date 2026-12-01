@@ -15,7 +15,7 @@ interface AppConfig {
 export default Object.freeze({
   emailRegex: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
   passwordRegex:
-    /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{4,12}$/,
+    /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{4,24}$/,
   roles: ["reviewer", "owner"],
   cookieOptions: {
     httpOnly: true,

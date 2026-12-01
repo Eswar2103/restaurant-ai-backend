@@ -16,9 +16,10 @@ interface ChangePasswordMiddlewareType {
 }
 
 function signUpMiddleware(req: Request, res: Response, next: NextFunction) {
+  console.log("body----:", req.body);
   const { email, password, name, role }: SignUpMiddlewareType = req.body;
   if (!email || !password || !name || !role) {
-    return res.status(400).json({ error: "Missing required feilds" });
+    return res.status(400).json({ error: "Missing required fields" });
   }
   if (
     typeof email !== "string" ||
@@ -26,7 +27,7 @@ function signUpMiddleware(req: Request, res: Response, next: NextFunction) {
     typeof name !== "string" ||
     typeof role !== "string"
   ) {
-    return res.status(400).json({ error: "Invalid feilds" });
+    return res.status(400).json({ error: "Invalid fields" });
   }
   if (["reviewer", "owner"].includes(role) === false) {
     return res.status(400).json({ error: "Invalid role" });
@@ -46,11 +47,11 @@ function signUpMiddleware(req: Request, res: Response, next: NextFunction) {
 function loginMiddleware(req: Request, res: Response, next: NextFunction) {
   const { email, password }: LoginMiddlwareType = req.body;
   if (!email || !password) {
-    return res.status(400).json({ error: "Missing required feilds" });
+    return res.status(400).json({ error: "Missing required fields" });
   }
 
   if (typeof email !== "string" || typeof password !== "string") {
-    return res.status(400).json({ error: "Invalid feilds" });
+    return res.status(400).json({ error: "Invalid fields" });
   }
 
   if (
