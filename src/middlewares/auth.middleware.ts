@@ -16,7 +16,6 @@ interface ChangePasswordMiddlewareType {
 }
 
 function signUpMiddleware(req: Request, res: Response, next: NextFunction) {
-  console.log("body----:", req.body);
   const { email, password, name, role }: SignUpMiddlewareType = req.body;
   if (!email || !password || !name || !role) {
     return res.status(400).json({ error: "Missing required fields" });
@@ -55,8 +54,8 @@ function loginMiddleware(req: Request, res: Response, next: NextFunction) {
   }
 
   if (
-    !CONSTANTS.emailRegex.test(email)
-    // !CONSTANTS.passwordRegex.test(password)
+    !CONSTANTS.emailRegex.test(email) ||
+    !CONSTANTS.passwordRegex.test(password)
   ) {
     return res.status(400).json({
       success: false,

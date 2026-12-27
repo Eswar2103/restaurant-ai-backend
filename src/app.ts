@@ -1,8 +1,15 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import { signupRoute, loginRouter } from "./modules/auth/auth.routes.ts";
-import { forgotPasswordRouter, changePasswordRouter } from "./modules/password/password.routes.ts";
+import {
+  signupRoute,
+  loginRouter,
+  loginWithTokenRouter,
+} from "./modules/auth/auth.routes.ts";
+import {
+  forgotPasswordRouter,
+  changePasswordRouter,
+} from "./modules/password/password.routes.ts";
 import {
   changePasswordMiddleware,
   loginMiddleware,
@@ -14,7 +21,10 @@ import {
 } from "./middlewares/userClient.middleware.ts";
 
 const app = express();
-const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173,https://ordersage.space")
+const allowedOrigins = (
+  process.env.CORS_ORIGIN ||
+  "http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173,https://ordersage.space"
+)
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -44,6 +54,7 @@ app.use(
   }),
 );
 
+app.use("/auth/me", authenticate, loginWithTokenRouter);
 app.use("/signup", signUpMiddleware, signupRoute);
 app.use("/login", loginMiddleware, loginRouter);
 app.use("/forgotPassword", forgotPasswordRouter);

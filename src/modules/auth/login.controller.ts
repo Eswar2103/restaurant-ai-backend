@@ -2,7 +2,6 @@ import type { Request, Response } from "express";
 import { supabase } from "../../services/supabase.ts";
 import constants from "../../constants/constants.ts";
 
-
 async function login(req: Request, res: Response) {
   const { email, password } = req.body;
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -45,4 +44,8 @@ async function login(req: Request, res: Response) {
   });
 }
 
-export { login };
+async function loginWithToken(req: Request, res: Response) {
+  return res.status(201).json({ success: true });
+}
+
+export { login, loginWithToken };
