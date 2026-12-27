@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import dotenv from "dotenv";
-import { Database } from "../types/database.types.ts";
+import type { Database } from "../types/database.types.ts";
 
 dotenv.config();
 
@@ -20,8 +20,8 @@ async function createUserClient(accessToken: string, refreshToken: string) {
     global: {
       headers: accessToken
         ? {
-          Authorization: `Bearer ${accessToken}`,
-        }
+            Authorization: `Bearer ${accessToken}`,
+          }
         : {},
     },
   });
@@ -52,8 +52,8 @@ async function createTmpUserClient(accessToken: string) {
     global: {
       headers: accessToken
         ? {
-          Authorization: `Bearer ${accessToken}`,
-        }
+            Authorization: `Bearer ${accessToken}`,
+          }
         : {},
     },
   });
