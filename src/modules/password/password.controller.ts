@@ -1,4 +1,4 @@
-import { UserClientRequest } from "../../types/request.types.ts";
+import type { UserClientRequest } from "../../types/request.types.ts";
 import type { Request, Response } from "express";
 import constants from "../../constants/constants.ts";
 import { supabase } from "../../services/supabase.ts";
