@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { errors, jwtVerify } from "jose";
-import { getJWKKey } from "../services/jwtVerify.js";
-import { createUserClient, refreshSession } from "../services/supabase.js";
+import { getJWKKey } from "../services/jwtVerify.ts";
+import { createUserClient, refreshSession } from "../services/supabase.ts";
 import constants from "../constants/constants.ts";
 import type { UserClientRequest } from "../types/request.types.ts";
 
@@ -59,7 +59,11 @@ async function authenticate(req: Request, res: Response, next: NextFunction) {
   }
 }
 
-async function userClient(req: UserClientRequest, res: Response, next: NextFunction) {
+async function userClient(
+  req: UserClientRequest,
+  res: Response,
+  next: NextFunction,
+) {
   const accessToken = req.cookies?.access_token;
   const refreshToken = req.cookies?.refresh_token;
   if (!accessToken || !refreshToken) {
@@ -71,18 +75,17 @@ async function userClient(req: UserClientRequest, res: Response, next: NextFunct
   try {
     const { client, error } = await createUserClient(accessToken, refreshToken);
     if (error) {
-      const errorMessage = error instanceof Error ? error.message : "Authentication failed";
+      const errorMessage =
+        error instanceof Error ? error.message : "Authentication failed";
       return res.status(400).json({ success: false, error: errorMessage });
     }
     req.supabase = client;
     next();
   } catch (err) {
-    return res
-      .status(401)
-      .json({
-        success: false,
-        error: err instanceof Error ? err.message : "Unauthorised",
-      });
+    return res.status(401).json({
+      success: false,
+      error: err instanceof Error ? err.message : "Unauthorised",
+    });
   }
 }
 

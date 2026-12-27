@@ -54,6 +54,9 @@ app.use(
   }),
 );
 
+app.get("/healthz", (req, res) => {
+  res.status(200).send("ok");
+});
 app.use("/auth/me", authenticate, loginWithTokenRouter);
 app.use("/signup", signUpMiddleware, signupRoute);
 app.use("/login", loginMiddleware, loginRouter);
